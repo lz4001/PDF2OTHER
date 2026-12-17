@@ -1,0 +1,3 @@
+# 只有服务器本机的运维面板需要（约 150MB，组员机器不用装）
+# 安装：.\.venv\Scripts\python.exe -m pip install -r requirements-panel.txt
+PySide6>=6.6

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 运行时数据与日志
+data/
+logs/
+
+# 测试输出（可由 tests/ 下的脚本重新生成）
+tests/out/
+
+# 打包产物
+build/
+dist/
+*.spec
+
+# 环境变量
+.env
+.env.*
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
