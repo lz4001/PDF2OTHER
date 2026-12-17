@@ -1,0 +1,48 @@
+PDFHub 文档转换 · 双击使用说明
+==================================================
+
+【第一次用】
+1. 双击「PDFHub启动器.exe」
+2. 它会自动装运行环境（3～6 分钟，需要联网，走清华镜像），装完自动打开浏览器
+3. 看到网页就成功了。以后每次双击只要几秒。
+
+【发给同事用】
+窗口里会显示一行「同事访问：http://192.168.x.x:8765」，
+把这行地址发给组里，同一内网的人用浏览器打开就能用，他们什么都不用装。
+
+【日常管理】
+双击「PDFHub运维面板.exe」：
+  看服务在不在跑、队列堵不堵、磁盘剩多少、日志报什么错，
+  也能启停服务、清理过期文件、清空历史任务。
+
+【开机自动启动】（管理员 PowerShell，只需做一次）
+在本文件夹里执行：
+  .\deploy\install-service.ps1
+卸载：.\deploy\uninstall-service.ps1
+注意：不要改成 Windows 服务，Office 转换在系统服务会话里会失败。
+
+【常见问题】
+· 提示"没找到 Python"
+  先装 Python 3.11 或更高版本：https://www.python.org/downloads/windows/
+  安装时务必勾选 "Add python.exe to PATH"，装完再双击一次。
+
+· 依赖安装失败
+  多数是网络限制。换个网络再双击一次，已装好的部分不会重装。
+  也可以手动执行：.venv\Scripts\python.exe -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+· 双击没反应 / 一闪就没
+  右键「以管理员身份运行」试试；再看 logs\launcher-service.log。
+
+· 杀毒软件报毒
+  PyInstaller 打的包常被误报，加白名单即可；或者用 deploy\setup.ps1 手动部署。
+
+· 网页打不开
+  先看是不是服务已停（面板里能看到）。端口默认 8765，被占用时服务起不来。
+
+【数据在哪】
+  data\uploads   原始文件      data\outputs  转换结果
+  data\pdfhub.db 任务记录      logs\         日志
+  结果默认保留 7 天，到期自动清理。可用 PDFHUB_RETAIN_DAYS 环境变量改。
+
+【换机部署】
+把整个文件夹拷过去，双击「PDFHub启动器.exe」即可，环境会重新自动装。
