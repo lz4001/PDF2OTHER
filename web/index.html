@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDFHub · 文档转换</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">PDF</span>
+    <div class="brand-text">
+      <h1>PDFHub</h1>
+      <p>内网文档转换 · 文件不出内网<span class="ver" id="ver">v0.4.2</span></p>
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="modes" id="modes">
+      <button class="mode" type="button" data-mode="to_pdf">
+        <strong>转成 PDF</strong>
+        <span>图片 · Word · Excel · PPT → PDF</span>
+      </button>
+      <button class="mode on" type="button" data-mode="from_pdf">
+        <strong>PDF 转出去</strong>
+        <span>PDF → Word · Excel · PPT · 图片 · 文本</span>
+      </button>
+      <button class="mode" type="button" data-mode="toolbox">
+        <strong>PDF 工具箱</strong>
+        <span>合并 · 拆分 · 加密 · 水印 · 压缩</span>
+      </button>
+    </div>
+
+    <div id="drop" class="drop">
+      <input id="picker" type="file" multiple hidden>
+      <p class="drop-title">把文件拖到这里，或 <button id="pick" class="link" type="button">选择文件</button></p>
+      <p class="drop-hint" id="hint">支持：PDF → Word/Excel/PPT/图片/文本，图片与 Office → PDF</p>
+      <ul id="picked" class="picked"></ul>
+    </div>
+
+    <div class="options">
+      <label class="field" id="pdfField" hidden>PDF 转为
+        <select id="pdfTarget"></select>
+      </label>
+      <label class="field" id="imageField" hidden>图片页幅
+        <select id="pageSize">
+          <option value="auto">按原图尺寸</option>
+          <option value="a4">A4 居中铺满</option>
+        </select>
+      </label>
+      <label class="field" id="dpiField" hidden>渲染精度
+        <select id="dpi">
+          <option value="150">150 DPI（快）</option>
+          <option value="200" selected>200 DPI</option>
+          <option value="300">300 DPI（清晰）</option>
+        </select>
+      </label>
+      <div class="spacer"></div>
+      <button id="submit" class="primary" type="button" disabled>开始转换</button>
+    </div>
+
+    <div class="toolbox" id="toolbox" hidden>
+      <div class="toolbox-head">PDF 工具箱</div>
+      <div class="options">
+        <label class="field">功能<select id="toolKey"></select></label>
+        <span id="toolFields" class="tool-fields"></span>
+        <div class="spacer"></div>
+        <button id="toolSubmit" class="primary" type="button" disabled>执行</button>
+      </div>
+      <p class="tool-hint" id="toolHint"></p>
+    </div>
+
+    <div id="notice" class="notice" hidden></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>我的任务</h2>
+      <button id="refresh" class="ghost" type="button">刷新</button>
+    </div>
+    <div id="jobs" class="jobs">
+      <p class="empty">还没有任务</p>
+    </div>
+  </section>
+
+  <section class="card muted">
+    <h2>本期可用范围</h2>
+    <p id="scope" class="scope">加载中…</p>
+  </section>
+</main>
+
+<div id="login" class="modal">
+  <form id="loginForm" class="modal-box">
+    <h2>先填一下身份</h2>
+    <p class="modal-hint">只用于任务归属和过期清理，不做密码校验。</p>
+    <label class="field">姓名<input id="name" required maxlength="20" autocomplete="name"></label>
+    <label class="field">工号（可选）<input id="empNo" maxlength="20"></label>
+    <button class="primary" type="submit">进入</button>
+  </form>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
+
